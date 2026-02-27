@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>G&A Tracker (Milestones + Spendables)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>G&A Tracker</h1>
+    <p class="sub">Milestones (every 50) + spendable sets-of-10. Goals=2, Assists=1, LF bonus=+1, MOTM=+2, Great=+1.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Totals</h2>
+      <div class="grid">
+        <div class="stat"><div class="k">Milestone points</div><div class="v" id="milestonePoints">—</div></div>
+        <div class="stat"><div class="k">Next milestone at</div><div class="v" id="nextMilestone">—</div></div>
+        <div class="stat"><div class="k">Banked milestones (unused)</div><div class="v" id="bankedMilestones">—</div></div>
+        <div class="stat"><div class="k">Spendable GA this set</div><div class="v" id="spendableRemainder">—</div></div>
+        <div class="stat"><div class="k">Spendable sets banked</div><div class="v" id="spendableSets">—</div></div>
+      </div>
+      <div class="small" id="milestoneProgress">—</div>
+    </section>
+
+    <section class="card">
+      <h2>Log a match</h2>
+      <form id="matchForm" class="form">
+        <label>Date
+          <input id="date" type="date" />
+        </label>
+        <label>Goals (G)
+          <input id="g" type="number" min="0" value="0" />
+        </label>
+        <label>Assists (A)
+          <input id="a" type="number" min="0" value="0" />
+        </label>
+        <label>Left-foot goals (LF)
+          <input id="lf" type="number" min="0" value="0" />
+        </label>
+        <label class="chk"><input id="motm" type="checkbox" /> MOTM (official)</label>
+        <label class="chk"><input id="great" type="checkbox" /> Great match (subjective)</label>
+        <div class="row">
+          <button type="submit">Add match</button>
+          <button type="button" id="undoBtn" disabled>Undo last</button>
+        </div>
+      </form>
+      <div class="small" id="lastResult">—</div>
+    </section>
+
+    <section class="card">
+      <h2>Log a math competition</h2>
+      <form id="mathForm" class="form">
+        <label>Date
+          <input id="mathDate" type="date" />
+        </label>
+        <label>Award
+          <select id="mathAward">
+            <option value="">(select)</option>
+            <option value="perfect">Perfect score (+50)</option>
+            <option value="gold">Gold (+35)</option>
+            <option value="silver">Silver (+20)</option>
+            <option value="bronze">Bronze (+10)</option>
+          </select>
+        </label>
+        <div class="row">
+          <button type="submit">Add math result</button>
+        </div>
+      </form>
+      <div class="small" id="mathResult">—</div>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <div class="row">
+        <button type="button" id="exportBtn">Export JSON</button>
+        <label class="file">Import JSON
+          <input id="importFile" type="file" accept="application/json" />
+        </label>
+        <button type="button" id="resetBtn" class="danger">Reset (keep carryover)</button>
+      </div>
+      <div class="small">Tip: Use Export/Import to move this tracker between devices.</div>
+
+      <table id="history" aria-label="History table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Details</th>
+            <th>Milestone +</th>
+            <th>Spendable +</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p class="small">Runs fully in your browser (localStorage). No accounts, no tracking.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

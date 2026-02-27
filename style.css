@@ -1,0 +1,43 @@
+:root{
+  --bg:#0b1020;
+  --card:#121a33;
+  --text:#e7ecff;
+  --muted:#a9b2d6;
+  --border:rgba(255,255,255,.10);
+  --accent:#7aa2ff;
+  --danger:#ff5b6e;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:radial-gradient(1200px 800px at 15% 0%, #192456, var(--bg));color:var(--text)}
+header,footer{max-width:980px;margin:0 auto;padding:18px}
+h1{margin:0}
+.sub{color:var(--muted);margin:.4rem 0 0}
+main{max-width:980px;margin:0 auto;padding:0 18px 24px;display:grid;gap:14px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid var(--border);border-radius:14px;padding:14px}
+.card h2{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border:1px solid var(--border);border-radius:12px;padding:10px;background:rgba(0,0,0,.22)}
+.k{color:var(--muted);font-size:13px}
+.v{font-size:20px;font-weight:750;margin-top:4px}
+.small{color:var(--muted);font-size:13px;margin-top:8px;white-space:pre-line}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}
+input,select{padding:10px;border-radius:10px;border:1px solid var(--border);background:rgba(0,0,0,.25);color:var(--text);outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+button{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(122,162,255,.20);color:var(--text);font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.danger{background:rgba(255,91,110,.16)}
+.chk{flex-direction:row;align-items:center;gap:10px;margin-top:8px}
+.chk input{width:18px;height:18px}
+label.file{border:1px dashed var(--border);padding:10px 12px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+label.file input{display:none}
+
+table{width:100%;border-collapse:collapse;margin-top:10px;overflow:hidden;border-radius:12px}
+th,td{border-bottom:1px solid var(--border);padding:10px;text-align:left;font-size:13px;vertical-align:top}
+th{color:var(--muted);font-weight:700;background:rgba(0,0,0,.18)}
+tr:hover td{background:rgba(122,162,255,.06)}
+
+@media (max-width: 720px){
+  .grid{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+}
